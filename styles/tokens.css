@@ -21,6 +21,11 @@
   --prioridad-media: #ea580c;
   --prioridad-baja: #16a34a;
 
+  /* -- Estados de progreso --*/
+  --progreso-completado: #16df20;
+  --progreso-enEjecucion: #006aff;
+  --progreso-proxima: #c1db00;
+
   /* ── Radios y sombras ── */
   --radio-sm: 6px;
   --radio-md: 10px;

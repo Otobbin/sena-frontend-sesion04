@@ -7,16 +7,9 @@
   margin: 0;
   padding: 0;
 }
-:root {
-  /* -- Colores -- */
-  --color-fondo: #f1f5f9;
-  --color-texto: #1e293b;
-  /* -- Tipografía -- */
-  --texto-base: 1rem;
-}
 /* ── Cuerpo ── */
 body {
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--fuente-base);
   background-color: var(--color-fondo);
   color: var(--color-texto);
   min-height: 100vh;
@@ -75,7 +68,7 @@ body {
   color: #475569;
 }
 .columna-contador {
-  font-size: var(--texto-base);
+  font-size: var(--text-base);
   font-weight: 700;
   background: var(--color-fondo);
   color: #64748b;
@@ -96,6 +89,31 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  box-shadow: var(--sombra-sm);
+  transform: translateY(0);
+  transition:
+    box-shadow var(--trans-base),
+    transform var(--trans-base);
+  cursor: pointer;
+}
+.tarjeta-tarea:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+.tarjeta-perfil {
+  background: var(--color-superficie);
+  border-radius: var(--radio-md);
+  padding: 1.5rem;
+  width: 100%;
+  box-shadow: var(--sombra-sm);
+  border: 1px solid var(--color-borde);
+  transition:
+    transform var(--trans-base),
+    box-shadow var(--trans-base);
+}
+.tarjeta-perfil:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-md);
 }
 .tarea-etiqueta {
   display: inline-block; /* inline-block para que respete padding */
@@ -107,7 +125,7 @@ body {
   border-radius: 20px;
 }
 .tarea-titulo {
-  font-size: var(--texto-base);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-texto);
 }
@@ -130,23 +148,38 @@ body {
   border-radius: 20px;
   color: var(--color-fondo);
 }
+/* ── Contenedor de estadísticas ── */
+.estadistica {
+  padding: 0.5rem;
+  border-radius: var(--radio-sm);
+  transition: background-color var(--trans-rapida);
+}
+.estadistica:hover {
+  background-color: var(--color-fondo);
+}
+.estadisticas-perfil {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
 .tarea-prioridad--alta {
-  background: #dc2626;
+  background: var(--prioridad-alta);
 }
 .tarea-prioridad--media {
-  background: #cc6c39;
+  background: var(--prioridad-media);
 }
 .tarea-prioridad--baja {
-  background: #16a34a8e;
+  background: var(--prioridad-baja);
 }
 .tarea-progreso--completado {
-  background: #16df20;
+  background: var(--progreso-completado);
 }
 .tarea-progreso--enEjecucion {
-  background: #006aff;
+  background: var(--progreso-enEjecucion);
 }
 .tarea-progreso--proxima {
-  background: #c1db00;
+  background: var(--progreso-proxima);
 }
 .tarea-fecha {
   font-size: 0.75rem;
@@ -160,16 +193,43 @@ body {
   max-width: 100%;
   height: auto;
 }
+/* Etiqueta */
+.etiqueta {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+/* Número */
+.numero {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--color-texto);
+}
 button {
   display: inline-block;
-  font-size: var(--texto-base);
+  font-size: var(--text-base);
   font-weight: 550;
   padding: 2px 8px;
   border-radius: 15px;
   color: rgb(255, 0, 0);
   background-color: var(--color-fondo);
 }
-button:hover {
+.boton-compra:hover {
   color: var(--color-fondo);
+  border-radius: 15px;
   background-color: rgb(255, 0, 0);
+}
+.boton-contacto {
+  --color-fondo: #33967a;
+  display: inline-block;
+  font-size: var(--text-base);
+  font-weight: 550;
+  padding: 2px 8px;
+  border-radius: 15px;
+  color: var(--color-superficie);
+  background-color: var(--color-fondo);
+}
+.boton-contacto:hover {
+  --color-fondo: #7ae3ef;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
 }

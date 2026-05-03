@@ -4,7 +4,7 @@ Esta es la evidencia de la cuarta sesión de Frontend donde se pone en práctica
 
 ## Datos del aprendiz
 
-- Fecha de entrega: 27 de Abril de 2026
+- Fecha de entrega: 04 de mayo de 2026
 - Nombres y apellidos completos: José Luis Sánchez Muñoz
 - Número de ficha: 3267541
 
